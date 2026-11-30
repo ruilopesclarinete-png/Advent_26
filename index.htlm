@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Calendário do Advento da Glória 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --sky-top: #070b1e;
+      --sky-mid: #101b3f;
+      --sky-low: #1b2d5c;
+      --snow: #edf6ff;
+      --snow-shadow: #b8d3eb;
+      --wood-dark: #4a2614;
+      --wood-mid: #6e3b1f;
+      --wood-light: #8f502a;
+      --gold: #ffd54a;
+      --gold-bright: #fff199;
+      --warm-glow: #ffae33;
+      --red: #d9383a;
+      --green: #248a4e;
+      --cyan-bg: #0c3b66;
+      --cyan-line: rgba(160, 224, 255, 0.28);
+      --cyan-ink: #dff6ff;
+      --pixel-shadow: 4px 4px 0 #070b1e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 35%, var(--sky-low) 100%);
+      color: var(--snow);
+      font-family: 'VT323', monospace;
+      overflow-x: hidden;
+      image-rendering: pixelated;
+    }
+
+    svg {
+      image-rendering: pixelated;
+      shape-rendering: crispEdges;
+    }
+
+    /* Neve em Pixel-Art (Canvas) */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+      image-rendering: pixelated;
+    }
+
+    /* Barra Superior Fixa (Som + Modo Elfo) */
+    .top-hud {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .hud-btn {
+      pointer-events: auto;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      line-height: 1.4;
+      padding: 9px 10px;
+      background: #1a244d;
+      color: var(--snow);
+      border: 3px solid var(--snow);
+      box-shadow: 0 4px 0 #080d24, inset -3px -3px 0 #0f1633;
+      cursor: pointer;
+      transition: transform 0.08s;
+      user-select: none;
+    }
+
+    .hud-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #080d24;
+    }
+
+    .hud-btn.on {
+      background: #1d5e3a;
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .elf-badge {
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      padding: 8px 9px;
+      background: #206b3b;
+      color: var(--gold-bright);
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 0 #080d24;
+      cursor: pointer;
+      animation: badgePulse 1.6s infinite;
+    }
+
+    .elf-badge.active {
+      display: inline-flex;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18); }
+    }
+
+    /* Céu Estrelado e Lua */
+    .sky-scene {
+      position: relative;
+      padding: 64px 12px 16px;
+      max-width: 780px;
+      margin: 0 auto;
+      z-index: 5;
+    }
+
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff9cc;
+      box-shadow: 0 0 0 0 transparent;
+      animation: twinkle var(--dur, 2.4s) steps(2, end) infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .star.big {
+      width: 6px;
+      height: 6px;
+      box-shadow: 0 -4px 0 rgba(255,249,204,0.45), 0 4px 0 rgba(255,249,204,0.45), -4px 0 0 rgba(255,249,204,0.45), 4px 0 0 rgba(255,249,204,0.45);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(0.75); }
+    }
+
+    /* Lua Clicável (5 toques = Modo Elfo) */
+    #pixel-moon {
+      position: absolute;
+      top: 5
+
